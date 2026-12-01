@@ -204,6 +204,15 @@
       "sha256": "7a8c8f748833cc5497596d1533d985ad1043a9939ffa8656ad56887c277ecfe6"
     },
     {
+      "id": "lily",
+      "path": "characters/lily/convene_draw.png",
+      "wiki_file": "Lily Convene Draw.png",
+      "width": 696,
+      "height": 960,
+      "sha256": "96f37521454adc1d5e0ade6acfea3138cb779e5741292618888aa8d1b29fbf7e",
+      "verified_at": "2026-12-01"
+    },
+    {
       "id": "lingyang",
       "path": "characters/lingyang/convene_draw.png",
       "wiki_file": "Lingyang Convene Draw.png",

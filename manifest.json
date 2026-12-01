@@ -3,13 +3,13 @@
   "manifests": [
     {
       "key": "characters",
-      "version": 6,
-      "count": 60
+      "version": 7,
+      "count": 61
     },
     {
       "key": "guides",
-      "version": 8,
-      "count": 60
+      "version": 9,
+      "count": 61
     }
   ]
 }

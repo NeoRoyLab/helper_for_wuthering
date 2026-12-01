@@ -1496,6 +1496,42 @@
       "width": 256,
       "height": 256,
       "sha256": "27b3986c60e0b70d222601a2a93b01af57634820bb6f35f5c2901e104961a65f"
+    },
+    {
+      "kind": "weapon",
+      "id": "lullaby",
+      "path": "weapons/lullaby/icon.png",
+      "wiki_file": "Weapon Lullaby.png",
+      "width": 1055,
+      "height": 976,
+      "sha256": "baa14d5e1940ec762fdc9f83c0293b870bea8d0784bd4f27b1af12b57bbdc476"
+    },
+    {
+      "kind": "weapon",
+      "id": "cadenza",
+      "path": "weapons/cadenza/icon.png",
+      "wiki_file": "Weapon Cadenza.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "a4fb3ec03ce2cbe647a6a871cb1403093960f25478be737f1d7be74bb7f1d941"
+    },
+    {
+      "kind": "echo_set",
+      "id": "flower_of_tinged_yearning",
+      "path": "echo_sets/flower_of_tinged_yearning/icon.png",
+      "wiki_file": "Icon Flower of Tinged Yearning.png",
+      "width": 128,
+      "height": 128,
+      "sha256": "7748726b263da7aee31be26c9960440d422895aca876d620990120ff83f31f98"
+    },
+    {
+      "kind": "echo",
+      "id": "formrender",
+      "path": "echoes/formrender/icon.png",
+      "wiki_file": "Formrender Icon.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "6dbb261afeea204ca915f44fad24dc92c3c2b573a211b3553fefae58c9af13b6"
     }
   ]
 }

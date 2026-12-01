@@ -1504,65 +1504,6 @@
       "substats": "Energy Regen (Until Satisfied) > CRIT Rate = CRIT DMG > ATK% > ATK > Liberation DMG% > Heavy Attack DMG% > Basic Attack DMG%"
     },
     {
-      "id": "jinhsi",
-      "page_last_updated": "2026-08-20",
-      "weapons": [
-        [
-          "Ages of Harvest",
-          1
-        ],
-        [
-          "Aureate Zenith",
-          5
-        ],
-        [
-          "Kumokiri",
-          1
-        ],
-        [
-          "Wildfire Mark",
-          1
-        ],
-        [
-          "Waning Redshift",
-          5
-        ]
-      ],
-      "echo_sets": [
-        {
-          "name": "Celestial Light",
-          "rank": null,
-          "special": true,
-          "main_echoes": [
-            "Jué"
-          ]
-        }
-      ],
-      "main_stats": [
-        {
-          "cost": 4,
-          "value": "CRIT Rate / CRIT DMG"
-        },
-        {
-          "cost": 3,
-          "value": "Spectro DMG"
-        },
-        {
-          "cost": 3,
-          "value": "Spectro DMG ≥ ATK%"
-        },
-        {
-          "cost": 1,
-          "value": "ATK%"
-        },
-        {
-          "cost": 1,
-          "value": "ATK%"
-        }
-      ],
-      "substats": "Energy Regen (Until Satisfied) > CRIT Rate = CRIT DMG > ATK% > Resonance Skill DMG% > ATK"
-    },
-    {
       "id": "jingran",
       "page_last_updated": "2026-09-10",
       "weapons": [
@@ -1620,6 +1561,65 @@
         }
       ],
       "substats": "Energy Regen (Until Satisfied) > HP% (Until 50000) > CRIT Rate = CRIT DMG > Heavy Attack DMG% > ATK% > ATK"
+    },
+    {
+      "id": "jinhsi",
+      "page_last_updated": "2026-08-20",
+      "weapons": [
+        [
+          "Ages of Harvest",
+          1
+        ],
+        [
+          "Aureate Zenith",
+          5
+        ],
+        [
+          "Kumokiri",
+          1
+        ],
+        [
+          "Wildfire Mark",
+          1
+        ],
+        [
+          "Waning Redshift",
+          5
+        ]
+      ],
+      "echo_sets": [
+        {
+          "name": "Celestial Light",
+          "rank": null,
+          "special": true,
+          "main_echoes": [
+            "Jué"
+          ]
+        }
+      ],
+      "main_stats": [
+        {
+          "cost": 4,
+          "value": "CRIT Rate / CRIT DMG"
+        },
+        {
+          "cost": 3,
+          "value": "Spectro DMG"
+        },
+        {
+          "cost": 3,
+          "value": "Spectro DMG ≥ ATK%"
+        },
+        {
+          "cost": 1,
+          "value": "ATK%"
+        },
+        {
+          "cost": 1,
+          "value": "ATK%"
+        }
+      ],
+      "substats": "Energy Regen (Until Satisfied) > CRIT Rate = CRIT DMG > ATK% > Resonance Skill DMG% > ATK"
     },
     {
       "id": "jiyan",
@@ -1688,6 +1688,62 @@
         }
       ],
       "substats": "Energy Regen (Until Satisfied) > CRIT Rate = CRIT DMG > ATK% > ATK = Heavy DMG%"
+    },
+    {
+      "id": "lily",
+      "verified_at": "2026-12-01",
+      "page_last_updated": "2026-11-12",
+      "weapons": [
+        [
+          "Lullaby",
+          1
+        ],
+        [
+          "Cadenza",
+          1
+        ]
+      ],
+      "echo_sets": [
+        {
+          "name": "Rejuvenating Glow",
+          "rank": 1,
+          "special": false,
+          "main_echoes": [
+            "Fallacy of No Return"
+          ]
+        },
+        {
+          "name": "Flower of Tinged Yearning",
+          "rank": null,
+          "special": true,
+          "main_echoes": [
+            "Formrender"
+          ]
+        }
+      ],
+      "main_stats": [
+        {
+          "cost": 4,
+          "value": "HP%"
+        },
+        {
+          "cost": 3,
+          "value": "Energy Regen"
+        },
+        {
+          "cost": 3,
+          "value": "Energy Regen / Spectro DMG Bonus"
+        },
+        {
+          "cost": 1,
+          "value": "HP%"
+        },
+        {
+          "cost": 1,
+          "value": "HP%"
+        }
+      ],
+      "substats": "Energy Regen (to 260%) > CRIT DMG > CRIT Rate (to 20%) > HP% > Heavy Attack DMG% > HP"
     },
     {
       "id": "lingyang",
@@ -3097,32 +3153,67 @@
       "verified_at": "2026-10-22",
       "page_last_updated": "2026-10-22",
       "weapons": [
-        ["Unspoken Rue", 1],
-        ["Feather Edge", 5],
-        ["Red Spring", 1],
-        ["Emerald Sentence", 1],
-        ["Lumingloss", 5]
+        [
+          "Unspoken Rue",
+          1
+        ],
+        [
+          "Feather Edge",
+          5
+        ],
+        [
+          "Red Spring",
+          1
+        ],
+        [
+          "Emerald Sentence",
+          1
+        ],
+        [
+          "Lumingloss",
+          5
+        ]
       ],
       "echo_sets": [
         {
           "name": "Heart of Sworn Vigil",
           "rank": 1,
           "special": false,
-          "main_echoes": ["Soulfrayer", "Reminiscence: Suhsin the Inevitable"]
+          "main_echoes": [
+            "Soulfrayer",
+            "Reminiscence: Suhsin the Inevitable"
+          ]
         },
         {
           "name": "Moonlit Clouds",
           "rank": null,
           "special": true,
-          "main_echoes": ["Impermanence Heron"]
+          "main_echoes": [
+            "Impermanence Heron"
+          ]
         }
       ],
       "main_stats": [
-        {"cost": 4, "value": "CRIT Rate / CRIT DMG"},
-        {"cost": 3, "value": "Electro DMG"},
-        {"cost": 3, "value": "Electro DMG ≥ ATK%"},
-        {"cost": 1, "value": "ATK%"},
-        {"cost": 1, "value": "ATK%"}
+        {
+          "cost": 4,
+          "value": "CRIT Rate / CRIT DMG"
+        },
+        {
+          "cost": 3,
+          "value": "Electro DMG"
+        },
+        {
+          "cost": 3,
+          "value": "Electro DMG ≥ ATK%"
+        },
+        {
+          "cost": 1,
+          "value": "ATK%"
+        },
+        {
+          "cost": 1,
+          "value": "ATK%"
+        }
       ],
       "substats": "Energy Regen (Until Satisfied) > CRIT Rate = CRIT DMG > ATK% > Basic DMG% > ATK"
     },

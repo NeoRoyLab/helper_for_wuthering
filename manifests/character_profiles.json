@@ -188,6 +188,13 @@
       "has_max_level_stats": true
     },
     {
+      "id": "lily",
+      "page_url": "https://wutheringwaves.fandom.com/wiki/Lily",
+      "overview_revision_id": 154620,
+      "has_description": true,
+      "has_max_level_stats": false
+    },
+    {
       "id": "lingyang",
       "page_url": "https://wutheringwaves.fandom.com/wiki/Lingyang",
       "overview_revision_id": 92944,
@@ -441,6 +448,13 @@
         "max_level_stats"
       ],
       "reason": "The listed field was not published in the verified wiki source."
+    },
+    {
+      "id": "lily",
+      "missing": [
+        "max_level_stats"
+      ],
+      "reason": "The verified wiki stats module does not publish base stats for Lily."
     },
     {
       "id": "lucilla",

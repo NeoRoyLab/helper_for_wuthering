@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "lullaby",
+  "name": {
+    "en": "Lullaby"
+  },
+  "rarity": 5,
+  "weapon_type": "pistols",
+  "icon": "weapons/lullaby/icon.png",
+  "source": {
+    "site": "Wuthering Waves Wiki",
+    "page_url": "https://wutheringwaves.fandom.com/wiki/Lullaby",
+    "verified_at": "2026-12-01",
+    "revision_id": 152076
+  }
+}

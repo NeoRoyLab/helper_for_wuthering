@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "lily",
+  "name": {
+    "en": "Lily"
+  },
+  "rarity": 5,
+  "element": "spectro",
+  "weapon_type": "pistols",
+  "profile": {
+    "description": {
+      "en": "A perfumer from the New Federation, she was conscripted into the Resonator War as a combat medic. She worked as a psychotherapist that eased the torment of soldiers emotionally traumatized by the war with her Resonance Ability. Lost to the Somnoire, she resided aboard the Train of Souls, using her ability to relieve pain to help the wayward souls within find rest and solace. She is currently the chosen Resonator of Meta, owner of the Somnoire, and their assistant-in-training."
+    },
+    "source": {
+      "site": "Wuthering Waves Wiki",
+      "page_url": "https://wutheringwaves.fandom.com/wiki/Lily",
+      "verified_at": "2026-12-01",
+      "overview_revision_id": 154620,
+      "stats_module_url": "https://wutheringwaves.fandom.com/wiki/Module%3AResonator_Ascensions_and_Stats%2Fdata",
+      "stats_module_revision_id": 150871
+    }
+  },
+  "source": {
+    "site": "Prydwen.gg",
+    "verified_at": "2026-12-01",
+    "page_last_updated": "2026-11-12"
+  },
+  "convene_draw": "characters/lily/convene_draw.png"
+}

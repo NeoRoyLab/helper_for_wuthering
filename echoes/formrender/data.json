@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "formrender",
+  "name": {
+    "en": "Formrender"
+  },
+  "icon": "echoes/formrender/icon.png",
+  "source": {
+    "site": "Wuthering Waves Wiki",
+    "page_url": "https://wutheringwaves.fandom.com/wiki/Formrender%2FEcho",
+    "verified_at": "2026-12-01",
+    "revision_id": 146068
+  }
+}

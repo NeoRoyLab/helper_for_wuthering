@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "cadenza",
+  "name": {
+    "en": "Cadenza"
+  },
+  "rarity": 4,
+  "weapon_type": "pistols",
+  "icon": "weapons/cadenza/icon.png",
+  "source": {
+    "site": "Wuthering Waves Wiki",
+    "page_url": "https://wutheringwaves.fandom.com/wiki/Cadenza",
+    "verified_at": "2026-12-01",
+    "revision_id": 145943
+  }
+}

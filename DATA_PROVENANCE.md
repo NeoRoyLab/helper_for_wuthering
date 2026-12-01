@@ -87,20 +87,25 @@ The following values are repository conventions created for the application, not
     `Soulfrayer/Echo` revision 146072; Unspoken Rue comes from revision 143110. Their exact PNGs
     were verified on 2026-10-22. Other records keep their original verification dates.
 
+22. Lily uses the Wiki's 696x960 Convene Draw. The Wiki CDN served the portrait and four newly
+    referenced guide images as WebP, so they were decoded and saved as PNG without resizing,
+    cropping, or retouching. File names, dimensions, and output hashes are recorded in the manifests.
+    The Lily guide uses the two weapons listed by Prydwen on its 2026-11-12 guide.
+
 No machine translation, manually authored translation, generated description, or rewritten profile
 text is included.
 
 ## Known source limitations
 
 The verified wiki pages did not publish a profile description for Jingran or Suoming. The verified
-wiki stats module did not publish complete base HP, ATK, and DEF for Buling, Jingran, Lucilla, Lucy,
+wiki stats module did not publish complete base HP, ATK, and DEF for Buling, Jingran, Lily, Lucilla, Lucy,
 or Rebecca. Those fields are omitted rather than estimated or copied from another site. Hsin and
 Suoming now have verified Level 90 stat blocks from the current module revision.
 
 Future enrichment must cite a source per added field group and must not silently fill missing
 values with guesses, generated prose, or unofficial translations.
 
-All 60 local roster entries now have complete guide records. Suoming's Prydwen guide became
+All 61 local roster entries now have complete guide records. Suoming's Prydwen guide became
 available on 2026-10-22. Hsin's guide uses Prydwen's Version 3.7 recommendations updated on
 2026-10-01. Jingran's guide
 uses Prydwen's Version 3.6 recommendations published on 2026-09-10. Other
@@ -110,7 +115,7 @@ The Wiki pages for Calamity Effigy and Jué reference icon filenames that the Wi
 currently provide. Their Echo records and provenance are retained with `icon: null`; no Prydwen image,
 generated image, or guessed substitute is used.
 
-The wiki API returned exact 404x560 PNG Convene Draw files for 53 roster entries. It did not return
+The wiki API returned exact 404x560 PNG Convene Draw files for 53 roster entries and a 696x960 Convene Draw for Lily. It did not return
 such a file for Hsin, Jingran, or Suoming. Hsin uses the exact Full Sprite fallback and Suoming uses
 the exact Splash Art fallback described above. Rover is not represented by a character Convene Draw file, so the four
 element-specific records use the exact Wiki list icon and Full Sprites described above instead. No

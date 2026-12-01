@@ -332,7 +332,7 @@ Write-Json (Join-Path $root 'manifests\character_profiles.json') $profileManifes
 $master = Read-Json (Join-Path $root 'manifest.json')
 $charactersEntry = $master.manifests | Where-Object { $_.key -ceq 'characters' } | Select-Object -First 1
 if ($null -eq $charactersEntry) { throw 'The master manifest has no characters entry.' }
-$charactersEntry.version = 5
+$charactersEntry.version = [Math]::Max(7, [int]$charactersEntry.version)
 Write-Json (Join-Path $root 'manifest.json') $master
 
 $withDescriptions = @($profiles | Where-Object { $_.has_description }).Count

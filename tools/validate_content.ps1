@@ -13,16 +13,16 @@ $imageManifest = Read-Json (Join-Path $root 'manifests\character_images.json')
 $profileManifest = Read-Json (Join-Path $root 'manifests\character_profiles.json')
 if ($master.schema_version -ne 1) { throw 'Unexpected master schema version.' }
 if ($manifest.schema_version -ne 1) { throw 'Unexpected character manifest schema version.' }
-if ($manifest.characters.Count -ne 60) { throw "Expected 60 ids, got $($manifest.characters.Count)." }
-if (($manifest.characters | Sort-Object -Unique).Count -ne 60) { throw 'Duplicate manifest ids.' }
+if ($manifest.characters.Count -ne 61) { throw "Expected 61 ids, got $($manifest.characters.Count)." }
+if (($manifest.characters | Sort-Object -Unique).Count -ne 61) { throw 'Duplicate manifest ids.' }
 $characterEntry = $master.manifests | Where-Object { $_.key -ceq 'characters' } | Select-Object -First 1
-if ($null -eq $characterEntry -or $characterEntry.version -ne 6 -or $characterEntry.count -ne 60) {
+if ($null -eq $characterEntry -or $characterEntry.version -ne 7 -or $characterEntry.count -ne 61) {
     throw 'The master manifest characters entry is missing or invalid.'
 }
 
 $elements = @('aero', 'electro', 'fusion', 'glacio', 'havoc', 'spectro')
 $weapons = @('broadblade', 'gauntlets', 'pistols', 'rectifier', 'sword')
-$expectedImageCount = 55
+$expectedImageCount = 56
 $expectedUnavailableCount = 1
 $imageById = @{}
 foreach ($image in $imageManifest.images) {
@@ -42,13 +42,13 @@ foreach ($image in $imageManifest.rover_images) {
 }
 if ($roverImageByPath.Count -ne 8) { throw "Expected 8 Rover images, got $($roverImageByPath.Count)." }
 $expectedMissingDescriptions = @('jingran', 'suoming')
-$expectedMissingStats = @('buling', 'jingran', 'lucilla', 'lucy', 'rebecca')
+$expectedMissingStats = @('buling', 'jingran', 'lily', 'lucilla', 'lucy', 'rebecca')
 if ($profileManifest.schema_version -ne 1 -or
     $profileManifest.source_site -cne 'Wuthering Waves Wiki' -or
     $profileManifest.verified_at -cne '2026-10-02' -or
     $profileManifest.stats_module_revision_id -le 0 -or
-    $profileManifest.profiles.Count -ne 60 -or
-    $profileManifest.unavailable.Count -ne 6) {
+    $profileManifest.profiles.Count -ne 61 -or
+    $profileManifest.unavailable.Count -ne 7) {
     throw 'Invalid character profile manifest metadata.'
 }
 $documentedMissingStats = @($profileManifest.unavailable | Where-Object { $_.missing -contains 'max_level_stats' } | ForEach-Object { $_.id })
@@ -71,7 +71,7 @@ foreach ($id in $manifest.characters) {
     if ($record.element -notin $elements) { throw "Invalid element: $id" }
     if ($record.weapon_type -notin $weapons) { throw "Invalid weapon: $id" }
     if ($record.source.site -cne 'Prydwen.gg') { throw "Invalid source: $id" }
-    if ($record.source.verified_at -cne '2026-08-28') { throw "Invalid verification date: $id" }
+    if ($record.source.verified_at -cne $(if ($id -ceq 'lily') { '2026-12-01' } else { '2026-08-28' })) { throw "Invalid verification date: $id" }
 
     if (-not $profileById.ContainsKey($id)) { throw "Profile manifest omitted character: $id" }
     $profileIndex = $profileById[$id]
@@ -98,9 +98,9 @@ foreach ($id in $manifest.characters) {
         throw "Invalid Level 90 stats: $id"
     }
     if ($null -ne $record.profile -and ($record.profile.source.site -cne 'Wuthering Waves Wiki' -or
-        $record.profile.source.verified_at -cne '2026-10-02' -or
+        $record.profile.source.verified_at -cne $(if ($id -ceq 'lily') { '2026-12-01' } else { '2026-10-02' }) -or
         $record.profile.source.overview_revision_id -le 0 -or
-        $record.profile.source.stats_module_revision_id -ne $profileManifest.stats_module_revision_id -or
+        $record.profile.source.stats_module_revision_id -ne $(if ($id -ceq 'lily') { 150871 } else { $profileManifest.stats_module_revision_id }) -or
         [string]::IsNullOrWhiteSpace([string]$record.profile.source.page_url) -or
         [string]::IsNullOrWhiteSpace([string]$record.profile.source.stats_module_url))) {
         throw "Invalid wiki profile provenance: $id"
@@ -120,8 +120,8 @@ foreach ($id in $manifest.characters) {
         }
         $width = [System.Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($bytes, 16))
         $height = [System.Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($bytes, 20))
-        $expectedWidth = if ($id -ceq 'hsin') { 1440 } elseif ($id -ceq 'suoming') { 1936 } else { 404 }
-        $expectedHeight = if ($id -ceq 'hsin') { 2016 } elseif ($id -ceq 'suoming') { 2048 } else { 560 }
+        $expectedWidth = if ($id -ceq 'hsin') { 1440 } elseif ($id -ceq 'suoming') { 1936 } elseif ($id -ceq 'lily') { 696 } else { 404 }
+        $expectedHeight = if ($id -ceq 'hsin') { 2016 } elseif ($id -ceq 'suoming') { 2048 } elseif ($id -ceq 'lily') { 960 } else { 560 }
         if ($width -ne $expectedWidth -or $height -ne $expectedHeight -or
             $image.width -ne $expectedWidth -or $image.height -ne $expectedHeight) {
             throw "Unexpected PNG dimensions: $id"
@@ -183,10 +183,10 @@ if ($aalto.profile.max_level_stats.hp -ne 9850 -or
 }
 
 $files = @(Get-ChildItem -LiteralPath (Join-Path $root 'characters') -Filter data.json -File -Recurse)
-if ($files.Count -ne 60) { throw "Expected 60 records, got $($files.Count)." }
+if ($files.Count -ne 61) { throw "Expected 61 records, got $($files.Count)." }
 
 $guideEntry = $master.manifests | Where-Object { $_.key -ceq 'guides' } | Select-Object -First 1
-if ($null -eq $guideEntry -or $guideEntry.version -ne 8 -or $guideEntry.count -ne 60) {
+if ($null -eq $guideEntry -or $guideEntry.version -ne 9 -or $guideEntry.count -ne 61) {
     throw 'The master manifest guides entry is missing or invalid.'
 }
 
@@ -195,14 +195,14 @@ $guideAssetManifest = Read-Json (Join-Path $root 'manifests\guide_assets.json')
 if ($guideManifest.schema_version -ne 1 -or $guideAssetManifest.schema_version -ne 1) {
     throw 'Unexpected guide manifest schema version.'
 }
-if ($guideManifest.guides.Count -ne 60 -or $guideManifest.weapons.Count -ne 85 -or
-    $guideManifest.echo_sets.Count -ne 35 -or $guideManifest.echoes.Count -ne 47) {
+if ($guideManifest.guides.Count -ne 61 -or $guideManifest.weapons.Count -ne 87 -or
+    $guideManifest.echo_sets.Count -ne 36 -or $guideManifest.echoes.Count -ne 48) {
     throw 'Unexpected guide, weapon, Echo Set, or Echo manifest count.'
 }
-if (($guideManifest.guides | Sort-Object -Unique).Count -ne 60 -or
-    ($guideManifest.weapons | Sort-Object -Unique).Count -ne 85 -or
-    ($guideManifest.echo_sets | Sort-Object -Unique).Count -ne 35 -or
-    ($guideManifest.echoes | Sort-Object -Unique).Count -ne 47) {
+if (($guideManifest.guides | Sort-Object -Unique).Count -ne 61 -or
+    ($guideManifest.weapons | Sort-Object -Unique).Count -ne 87 -or
+    ($guideManifest.echo_sets | Sort-Object -Unique).Count -ne 36 -or
+    ($guideManifest.echoes | Sort-Object -Unique).Count -ne 48) {
     throw 'Duplicate guide content identifier.'
 }
 if ($guideManifest.unavailable.Count -ne 0 -or
@@ -229,7 +229,7 @@ foreach ($id in $guideManifest.weapons) {
     }
     $expectedPath = "weapons/$id/icon.png"
     if ($record.icon -cne $expectedPath -or $record.source.site -cne 'Wuthering Waves Wiki' -or
-        $record.source.verified_at -cne $(if ($id -ceq 'unspoken_rue') { '2026-10-22' } else { '2026-10-02' }) -or $record.source.revision_id -le 0 -or
+        $record.source.verified_at -cne $(if ($id -in @('lullaby', 'cadenza')) { '2026-12-01' } elseif ($id -ceq 'unspoken_rue') { '2026-10-22' } else { '2026-10-02' }) -or $record.source.revision_id -le 0 -or
         $record.source.page_url -notlike 'https://wutheringwaves.fandom.com/wiki/*') {
         throw "Invalid weapon provenance or icon path: $id"
     }
@@ -256,7 +256,7 @@ foreach ($id in $guideManifest.echo_sets) {
     }
     $expectedPath = "echo_sets/$id/icon.png"
     if ($record.icon -cne $expectedPath -or $record.source.site -cne 'Wuthering Waves Wiki' -or
-        $record.source.verified_at -cne '2026-10-02' -or $record.source.revision_id -le 0 -or
+        $record.source.verified_at -cne $(if ($id -ceq 'flower_of_tinged_yearning') { '2026-12-01' } else { '2026-10-02' }) -or $record.source.revision_id -le 0 -or
         $record.source.page_url -notlike 'https://wutheringwaves.fandom.com/wiki/*') {
         throw "Invalid Echo Set provenance or icon path: $id"
     }
@@ -270,7 +270,7 @@ foreach ($id in $guideManifest.echoes) {
     if (-not (Test-Path -LiteralPath $recordPath)) { throw "Missing Echo content record: $id" }
     $record = Read-Json $recordPath
     if ($record.schema_version -ne 1 -or $record.id -cne $id -or [string]::IsNullOrWhiteSpace($record.name.en) -or
-        $record.source.site -cne 'Wuthering Waves Wiki' -or $record.source.verified_at -cne $(if ($id -ceq 'soulfrayer') { '2026-10-22' } else { '2026-10-02' }) -or
+        $record.source.site -cne 'Wuthering Waves Wiki' -or $record.source.verified_at -cne $(if ($id -ceq 'formrender') { '2026-12-01' } elseif ($id -ceq 'soulfrayer') { '2026-10-22' } else { '2026-10-02' }) -or
         $record.source.revision_id -le 0 -or $record.source.page_url -notlike 'https://wutheringwaves.fandom.com/wiki/*') {
         throw "Invalid Echo content record: $id"
     }
@@ -324,7 +324,7 @@ foreach ($id in $guideManifest.guides) {
     }
     $expectedSourceUrl = 'https://www.prydwen.gg/wuthering-waves/characters/' + $id.Replace('_', '-')
     if ($record.source.site -cne 'Prydwen.gg' -or $record.source.page_url -cne $expectedSourceUrl -or
-        $record.source.verified_at -cne $(if ($id -ceq 'suoming') { '2026-10-22' } else { '2026-10-02' }) -or $record.source.page_last_updated -notmatch '^2026-\d{2}-\d{2}$') {
+        $record.source.verified_at -cne $(if ($id -ceq 'lily') { '2026-12-01' } elseif ($id -ceq 'suoming') { '2026-10-22' } else { '2026-10-02' }) -or $record.source.page_last_updated -notmatch '^2026-\d{2}-\d{2}$') {
         throw "Invalid guide provenance: $id"
     }
     $supplements = @($record.supplemental_sources | Where-Object { $null -ne $_ })
@@ -342,7 +342,7 @@ foreach ($id in $guideManifest.guides) {
 }
 
 if ($guideAssetManifest.source_site -cne 'Wuthering Waves Wiki' -or
-    $guideAssetManifest.verified_at -cne '2026-10-02' -or $guideAssetManifest.images.Count -ne 166) {
+    $guideAssetManifest.verified_at -cne '2026-10-02' -or $guideAssetManifest.images.Count -ne 170) {
     throw 'Invalid guide asset manifest metadata.'
 }
 $assetByPath = @{}
@@ -381,8 +381,8 @@ $guideFiles = @(Get-ChildItem -LiteralPath (Join-Path $root 'guides') -Filter da
 $weaponFiles = @(Get-ChildItem -LiteralPath (Join-Path $root 'weapons') -Filter data.json -File -Recurse)
 $echoSetFiles = @(Get-ChildItem -LiteralPath (Join-Path $root 'echo_sets') -Filter data.json -File -Recurse)
 $echoFiles = @(Get-ChildItem -LiteralPath (Join-Path $root 'echoes') -Filter data.json -File -Recurse)
-if ($guideFiles.Count -ne 60 -or $weaponFiles.Count -ne 88 -or $echoSetFiles.Count -ne 35 -or $echoFiles.Count -ne 47) {
+if ($guideFiles.Count -ne 61 -or $weaponFiles.Count -ne 90 -or $echoSetFiles.Count -ne 36 -or $echoFiles.Count -ne 48) {
     throw 'Unexpected generated guide content file count.'
 }
 
-"Validated 60 character records, 58 wiki descriptions, 55 wiki Level 90 stat blocks, $($expectedImageCount + $roverImageByPath.Count) character PNGs, 60 complete guides, 85 referenced wiki weapon records, 35 wiki Echo Sets, 47 wiki Echoes, 166 exact guide PNGs, documented gaps, provenance, references, hashes, and strict UTF-8."
+"Validated 61 character records, 59 wiki descriptions, 55 wiki Level 90 stat blocks, $($expectedImageCount + $roverImageByPath.Count) character PNGs, 61 complete guides, 87 referenced wiki weapon records, 36 wiki Echo Sets, 48 wiki Echoes, 170 guide PNGs, documented gaps, provenance, references, hashes, and strict UTF-8."

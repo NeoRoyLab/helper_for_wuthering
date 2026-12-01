@@ -131,13 +131,27 @@ function Get-EchoSetWikiName([string] $prydwenName) {
 }
 
 function Get-EchoWikiName([string] $prydwenName) {
+    if ($prydwenName -ceq 'Formrender') { return 'Formrender/Echo' }
     if ($prydwenName -ceq 'Soulfrayer') { return 'Soulfrayer/Echo' }
     if ($prydwenName -ceq 'Reminiscence: Suhsin the Inevitable') { return 'Suhsin the Inevitable' }
     return $prydwenName
 }
 
+function Save-WikiGuidePng([string] $path, [string] $target, [string] $url) {
+    if ($path -in @('weapons/lullaby/icon.png', 'weapons/cadenza/icon.png',
+        'echo_sets/flower_of_tinged_yearning/icon.png', 'echoes/formrender/icon.png') -and
+        (Test-Path -LiteralPath $target)) {
+        # The Wiki CDN serves these files as WebP. Keep the checked-in PNG conversion if verified.
+        $previous = Read-Json (Join-Path $root 'manifests/guide_assets.json')
+        $asset = $previous.images | Where-Object path -CEQ $path
+        if ($asset.sha256 -ceq (Get-FileHash -LiteralPath $target).Hash.ToLowerInvariant()) { return }
+    }
+    & curl.exe -L --fail --silent --show-error --output $target $url
+    if ($LASTEXITCODE -ne 0) { throw "Wiki image download failed: $path" }
+}
+
 $snapshot = Read-Json $snapshotPath
-if ($snapshot.schema_version -ne 2 -or $snapshot.guides.Count -ne 60) {
+if ($snapshot.schema_version -ne 2 -or $snapshot.guides.Count -ne 61) {
     throw 'Unexpected Prydwen guide snapshot.'
 }
 
@@ -153,7 +167,7 @@ foreach ($guide in $snapshot.guides) {
 $weaponNames = @($snapshot.guides | ForEach-Object { $_.weapons | ForEach-Object { [string]$_[0] } } | Sort-Object -Unique)
 $echoSetNames = @($snapshot.guides | ForEach-Object { $_.echo_sets | ForEach-Object { [string]$_.name } } | Sort-Object -Unique)
 $echoNames = @($snapshot.guides | ForEach-Object { $_.echo_sets | ForEach-Object { $_.main_echoes } } | Sort-Object -Unique)
-if ($weaponNames.Count -ne 85 -or $echoSetNames.Count -ne 35 -or $echoNames.Count -ne 47) {
+if ($weaponNames.Count -ne 87 -or $echoSetNames.Count -ne 36 -or $echoNames.Count -ne 48) {
     throw "Unexpected content counts: $($weaponNames.Count) weapons, $($echoSetNames.Count) Echo Sets."
 }
 
@@ -270,15 +284,14 @@ foreach ($weapon in @($weaponContent.Values | Sort-Object id)) {
     $info = $imageInfo['File:' + $weapon.image_file]
     if ($info.mime -cne 'image/png') { throw "Weapon wiki asset is not PNG: $($weapon.name)" }
     $downloadUrl = [string]$info.url + $(if ([string]$info.url -match '\?') { '&format=original' } else { '?format=original' })
-    & curl.exe -L --fail --silent --show-error --output $target $downloadUrl
-    if ($LASTEXITCODE -ne 0) { throw "Weapon icon download failed: $($weapon.name)" }
+    Save-WikiGuidePng $relativeIconPath $target $downloadUrl
     $bytes = [System.IO.File]::ReadAllBytes($target)
     $dimensions = Get-PngDimensions $bytes
     $sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $target).Hash.ToLowerInvariant()
     $source = [PSCustomObject][ordered]@{
         site = 'Wuthering Waves Wiki'
         page_url = Get-WikiPageUrl $weapon.page_title
-        verified_at = $(if ($weapon.id -ceq 'unspoken_rue') { '2026-10-22' } else { [string]$snapshot.verified_at })
+        verified_at = $(if ($weapon.id -in @('lullaby', 'cadenza')) { '2026-12-01' } elseif ($weapon.id -ceq 'unspoken_rue') { '2026-10-22' } else { [string]$snapshot.verified_at })
         revision_id = $weapon.revision_id
     }
     $record = [PSCustomObject][ordered]@{
@@ -311,15 +324,14 @@ foreach ($echoSet in @($echoSetContent.Values | Sort-Object id)) {
     $info = $imageInfo['File:' + $echoSet.image_file]
     if ($info.mime -cne 'image/png') { throw "Echo Set wiki asset is not PNG: $($echoSet.name)" }
     $downloadUrl = [string]$info.url + $(if ([string]$info.url -match '\?') { '&format=original' } else { '?format=original' })
-    & curl.exe -L --fail --silent --show-error --output $target $downloadUrl
-    if ($LASTEXITCODE -ne 0) { throw "Echo Set icon download failed: $($echoSet.name)" }
+    Save-WikiGuidePng $relativeIconPath $target $downloadUrl
     $bytes = [System.IO.File]::ReadAllBytes($target)
     $dimensions = Get-PngDimensions $bytes
     $sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $target).Hash.ToLowerInvariant()
     $source = [PSCustomObject][ordered]@{
         site = 'Wuthering Waves Wiki'
         page_url = Get-WikiPageUrl $echoSet.page_title
-        verified_at = [string]$snapshot.verified_at
+        verified_at = $(if ($echoSet.id -ceq 'flower_of_tinged_yearning') { '2026-12-01' } else { [string]$snapshot.verified_at })
         revision_id = $echoSet.revision_id
     }
     $record = [PSCustomObject][ordered]@{
@@ -356,8 +368,7 @@ foreach ($echo in @($echoContent.Values | Sort-Object id)) {
     }
     $downloadUrl = [string]$info.url + $(if ([string]$info.url -match '\?') { '&format=original' } else { '?format=original' })
     if ($hasIcon -and -not $usesExistingFallback) {
-        & curl.exe -L --fail --silent --show-error --output $target $downloadUrl
-        if ($LASTEXITCODE -ne 0) { throw "Echo icon download failed: $($echo.name)" }
+        Save-WikiGuidePng $relativeIconPath $target $downloadUrl
     }
     if ($hasIcon) {
         $bytes = [System.IO.File]::ReadAllBytes($target)
@@ -372,7 +383,7 @@ foreach ($echo in @($echoContent.Values | Sort-Object id)) {
         source = [PSCustomObject][ordered]@{
             site = 'Wuthering Waves Wiki'
             page_url = Get-WikiPageUrl $echo.page_title
-            verified_at = $(if ($echo.id -ceq 'soulfrayer') { '2026-10-22' } else { [string]$snapshot.verified_at })
+            verified_at = $(if ($echo.id -ceq 'formrender') { '2026-12-01' } elseif ($echo.id -ceq 'soulfrayer') { '2026-10-22' } else { [string]$snapshot.verified_at })
             revision_id = $echo.revision_id
         }
     }
@@ -486,7 +497,7 @@ $entries = New-Object System.Collections.Generic.List[object]
 foreach ($entry in $master.manifests) {
     if ($entry.key -cne 'guides') { $entries.Add($entry) }
 }
-$entries.Add([PSCustomObject][ordered]@{ key = 'guides'; version = 8; count = $guideIds.Count })
+$entries.Add([PSCustomObject][ordered]@{ key = 'guides'; version = 9; count = $guideIds.Count })
 $master.manifests = $entries.ToArray()
 Write-Json (Join-Path $root 'manifest.json') $master
 

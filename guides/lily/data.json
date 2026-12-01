@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "character_id": "lily",
+  "weapons": [
+    {
+      "content_id": "lullaby",
+      "rank": 1
+    },
+    {
+      "content_id": "cadenza",
+      "rank": 1
+    }
+  ],
+  "echo_sets": [
+    {
+      "content_id": "rejuvenating_glow",
+      "source_name": "Rejuvenating Glow",
+      "rank": 1,
+      "special": false
+    },
+    {
+      "content_id": "flower_of_tinged_yearning",
+      "source_name": "Flower of Tinged Yearning",
+      "rank": 0,
+      "special": true
+    }
+  ],
+  "primary_echo_id": "fallacy_of_no_return",
+  "primary_echo_source_name": "Fallacy of No Return",
+  "main_stats": [
+    {
+      "cost": 4,
+      "value": "HP%"
+    },
+    {
+      "cost": 3,
+      "value": "Energy Regen"
+    },
+    {
+      "cost": 3,
+      "value": "Energy Regen / Spectro DMG Bonus"
+    },
+    {
+      "cost": 1,
+      "value": "HP%"
+    },
+    {
+      "cost": 1,
+      "value": "HP%"
+    }
+  ],
+  "substats": "Energy Regen (to 260%) > CRIT DMG > CRIT Rate (to 20%) > HP% > Heavy Attack DMG% > HP",
+  "source": {
+    "site": "Prydwen.gg",
+    "page_url": "https://www.prydwen.gg/wuthering-waves/characters/lily",
+    "verified_at": "2026-12-01",
+    "page_last_updated": "2026-11-12"
+  },
+  "supplemental_sources": []
+}
